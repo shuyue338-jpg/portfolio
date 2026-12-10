@@ -121,7 +121,7 @@ public/assets/profile/
 
 `base: './'` 配合多 HTML 入口及相对 public 资源，支持域名根目录与 `/仓库名/` 子路径，无需 SPA fallback。运行构建后发布整个 `dist/`。独立模块链接为 `/仓库名/works.html`、`/仓库名/beyond.html`、`/仓库名/cv.html`；案例链接为 `/仓库名/project.html?id=human-ai-ethics`。
 
-提供 `.github/workflows/pages.yml`。推送至 `main` 后，在 GitHub 仓库 Settings → Pages 将 Source 设为 GitHub Actions。部署前请先补齐真实材料，并在实际部署地址核对 Demo、视频与下载。当前未创建远程仓库，也未公开部署。
+网站已部署至 https://shuyue338-jpg.github.io/portfolio/ ，源码仓库为 https://github.com/shuyue338-jpg/portfolio 。GitHub Pages 使用 GitHub Actions；后续推送至 `main` 会运行 `.github/workflows/pages.yml`，通过内容检查、下载测试、生产构建和子路径资源检查后自动发布整个 `dist/`。本地私有原件、环境变量和凭据不进入仓库。
 
 ## 后续
 
