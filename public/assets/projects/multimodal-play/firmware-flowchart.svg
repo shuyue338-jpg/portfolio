@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="firmware-flow-svg" width="1160" height="1770" viewBox="0 0 1160 1770" role="img" aria-labelledby="firmware-svg-title firmware-svg-desc">
+<title id="firmware-svg-title">开发板电控程序流程图</title>
+<desc id="firmware-svg-desc">上电初始化后持续循环：处理 t 去皮、s 差压重试、j 或 d 输出切换命令，或无命令直接采集；依次采集 FSR、HX711 与差压。未到输出时间则返回循环，到时按简洁或 JSON 模式输出，再返回循环。</desc>
+<style>
+.firmware-flow-svg { background:#133438; color:#e0ebd7; font-family:system-ui,'Microsoft YaHei',sans-serif; }
+.firmware-flow-svg .node rect,.firmware-flow-svg .node polygon { fill:#204448; stroke:#809f91; stroke-width:2; }
+.firmware-flow-svg .terminal rect { fill:#334f44; stroke:#c9dda8; }
+.firmware-flow-svg .decision polygon { fill:#2c4640; stroke:#c9dda8; }
+.firmware-flow-svg text { fill:#e0ebd7; text-anchor:middle; font-size:24px; }
+.firmware-flow-svg path { fill:none; stroke:#99b4a4; stroke-width:2.3; stroke-linejoin:round; marker-end:url(#firmware-arrow); }
+.firmware-flow-svg .edge-label { font-size:21px; fill:#d2e6b4; paint-order:stroke; stroke:#133438; stroke-width:9px; stroke-linejoin:round; }
+</style>
+<defs><marker id="firmware-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#99b4a4" stroke-width="1.6" style="marker-end:none"/></marker></defs>
+<g data-from="A" data-to="B"><path d="M580 75V110"/></g>
+<g data-from="B" data-to="C"><path d="M580 190V240"/></g>
+<g data-from="C" data-to="D"><path d="M580 300V340"/></g>
+<g data-from="D" data-to="E"><path d="M420 395H145V530"/><text class="edge-label" x="245" y="375">t：重新去皮</text></g>
+<g data-from="D" data-to="F"><path d="M580 450V490H435V530"/><text class="edge-label" x="430" y="476">s：重试差压</text></g>
+<g data-from="D" data-to="G"><path d="M740 395H875V490H725V530"/><text class="edge-label" x="820" y="375">j / d：切换输出</text></g>
+<g data-from="D" data-to="H"><path d="M740 395H1015V750H780"/><text class="edge-label" x="1015" y="515">无命令</text></g>
+<g data-from="E" data-to="H"><path d="M145 640V680H580V715"/></g>
+<g data-from="F" data-to="H"><path d="M435 640V680H580V715"/></g>
+<g data-from="G" data-to="H"><path d="M725 640V680H580V715"/></g>
+<g data-from="H" data-to="I"><path d="M580 785V840"/></g>
+<g data-from="I" data-to="J"><path d="M580 930V975"/></g>
+<g data-from="J" data-to="K"><path d="M580 1065V1110"/></g>
+<g data-from="K" data-to="L"><path d="M580 1200V1240"/></g>
+<g data-from="L" data-to="C"><path d="M420 1295H5V270H430"/><text class="edge-label" x="205" y="1275">否 · 继续循环</text></g>
+<g data-from="L" data-to="M"><path d="M580 1350V1400"/><text class="edge-label" x="610" y="1380">是</text></g>
+<g data-from="M" data-to="N"><path d="M420 1455H345V1560"/><text class="edge-label" x="345" y="1520">默认</text></g>
+<g data-from="M" data-to="O"><path d="M740 1455H815V1560"/><text class="edge-label" x="815" y="1520">输入 j 后</text></g>
+<g data-from="N" data-to="C"><path d="M345 1660V1710H1110V270H730"/></g>
+<g data-from="O" data-to="C"><path d="M815 1660V1710H1110V270H730"/><text class="edge-label" x="945" y="1740">输出后返回循环</text></g>
+<g id="node-A" class="node terminal"><rect x="450" y="15" width="260" height="60" rx="30"/><text x="580" y="53"><tspan x="580" dy="0">开发板上电</tspan></text></g>
+<g id="node-B" class="node process"><rect x="300" y="110" width="560" height="80" rx="12"/><text x="580" y="143"><tspan x="580" dy="0">初始化串口、单路 FSR、</tspan><tspan x="580" dy="30">I²C 和 HX711</tspan></text></g>
+<g id="node-C" class="node process"><rect x="430" y="240" width="300" height="60" rx="12"/><text x="580" y="278"><tspan x="580" dy="0">进入持续循环</tspan></text></g>
+<g id="node-D" class="node decision"><polygon points="580,340 740,395 580,450 420,395"/><text x="580" y="403"><tspan x="580" dy="0">收到串口命令？</tspan></text></g>
+<g id="node-E" class="node process"><rect x="15" y="530" width="260" height="110" rx="12"/><text x="145" y="578"><tspan x="145" dy="0">清空拉力零点，</tspan><tspan x="145" dy="30">重新采集 8 次</tspan></text></g>
+<g id="node-F" class="node process"><rect x="305" y="530" width="260" height="110" rx="12"/><text x="435" y="578"><tspan x="435" dy="0">重置差压</tspan><tspan x="435" dy="30">连接状态</tspan></text></g>
+<g id="node-G" class="node process"><rect x="595" y="530" width="260" height="110" rx="12"/><text x="725" y="578"><tspan x="725" dy="0">选择 JSON /</tspan><tspan x="725" dy="30">简洁模式</tspan></text></g>
+<g id="node-H" class="node process"><rect x="380" y="715" width="400" height="70" rx="12"/><text x="580" y="758"><tspan x="580" dy="0">采集传感器</tspan></text></g>
+<g id="node-I" class="node process"><rect x="300" y="840" width="560" height="90" rx="12"/><text x="580" y="878"><tspan x="580" dy="0">FSR：每隔约 2 ms 读取，</tspan><tspan x="580" dy="30">8 次取平均</tspan></text></g>
+<g id="node-J" class="node process"><rect x="300" y="975" width="560" height="90" rx="12"/><text x="580" y="1013"><tspan x="580" dy="0">HX711：读取拉力；</tspan><tspan x="580" dy="30">检查满量程并计算去皮差值</tspan></text></g>
+<g id="node-K" class="node process"><rect x="250" y="1110" width="660" height="90" rx="12"/><text x="580" y="1148"><tspan x="580" dy="0">差压：探测 0x00 → 发起测量</tspan><tspan x="580" dy="30">→ 等待转换 → 读取结果</tspan></text></g>
+<g id="node-L" class="node decision"><polygon points="580,1240 740,1295 580,1350 420,1295"/><text x="580" y="1303"><tspan x="580" dy="0">到达输出时间？</tspan></text></g>
+<g id="node-M" class="node decision"><polygon points="580,1400 740,1455 580,1510 420,1455"/><text x="580" y="1463"><tspan x="580" dy="0">当前输出模式？</tspan></text></g>
+<g id="node-N" class="node process"><rect x="150" y="1560" width="390" height="100" rx="12"/><text x="345" y="1603"><tspan x="345" dy="0">每 1 秒输出</tspan><tspan x="345" dy="30">一行简洁读数</tspan></text></g>
+<g id="node-O" class="node process"><rect x="620" y="1560" width="390" height="100" rx="12"/><text x="815" y="1603"><tspan x="815" dy="0">每 50 ms 输出</tspan><tspan x="815" dy="30">一条 JSON 数据</tspan></text></g>
+</svg>

@@ -1,0 +1,40 @@
+{
+  "categories": ["全部", "工业产品", "三维渲染", "AIGC", "摄影", "视频", "视觉设计", "设计实验"],
+  "items": [
+    { "id": "pumpkin", "title": "万圣节南瓜糖果盒 / 首饰盒", "category": "工业产品", "kind": "PRODUCT DESIGN · 3D MODEL", "size": "square", "image": "assets/explorations/pumpkin/preview.png", "video": null, "model": "assets/explorations/pumpkin/pumpkin.glb", "previewAnimation": "LidOpen", "modelAlt": "九瓣南瓜收纳盒的彩色三维模型：橙色盒身与绿色南瓜蒂提拉盖", "description": "为万圣节设计的九瓣迷你南瓜盒。橙色盒身保留可自行绘画的表面，绿色南瓜蒂与盒盖一体成形，可整体提起。先装独立包装糖果，节日结束后继续收纳戒指、耳钉等小首饰。", "details": [{ "label": "外部尺寸", "value": "直径约 70 mm · 合盖高约 69 mm" }, { "label": "内腔容积", "value": "理论几何容积 85 mL" }, { "label": "结构", "value": "九瓣盒身 · 可取下式提拉盖" }], "note": "当前展示为设计模型，容量来自几何计算；配合间隙与打印效果仍需实物验证。" },
+    {
+      "id": "visual",
+      "title": "留学生奖学金颁奖典礼",
+      "category": "视觉设计",
+      "kind": "POSTER DESIGN",
+      "size": "tall",
+      "image": "assets/explorations/scholarship-award/poster.jpg",
+      "imageAlt": "留学生奖学金颁奖典礼海报：绿色纹理与重复英文构成背景，米白色版面上以深绿色中文标题、浅橙色英文和黑白活动照片拼贴呈现典礼信息",
+      "video": null,
+      "description": "为留学生奖学金颁奖典礼设计的活动海报。以深绿色中文标题与浅橙色英文形成层次，搭配黑白活动照片拼贴，在绿色纹理与重复文字的背景中呈现活动信息。"
+    },
+    {
+      "id": "campus-photo-studio",
+      "title": "Campus Photo Studio",
+      "category": "摄影",
+      "kind": "PHOTOGRAPHY WORKFLOW",
+      "size": "wide",
+      "image": "assets/explorations/campus-photo-studio/cover.webp",
+      "imageAlt": "Campus Photo Studio 演示界面的相似内容选留步骤，多张会议讨论插画并排供对比",
+      "video": null,
+      "demo": "https://shuyue338-jpg.github.io/campus-photo-studio-demo/",
+      "description": "为学院活动摄影设计的后期工作台，把同场活动的批量选片、色调统一、人物取景和成片导出串成一套流程。",
+      "details": [
+        { "label": "相似内容选留", "value": "将构图或内容相近的照片分组，由人逐组比较、调整分组并决定保留哪张。" },
+        { "label": "灯光分类与调色", "value": "按现场光线归类，选定一类作为目标色调，让同场照片的色调更一致。" },
+        { "label": "人物取景与导出", "value": "对比处理前后的画面。本机版可手动调整裁剪，也可选用 AI 辅助，再导出选留照片。" }
+      ],
+      "note": "在线 Demo 使用内置插画演示流程。真实照片的导入、处理与导出由本机工作台完成。"
+    },
+    { "id": "rendering", "title": "材质的另一种表达", "category": "三维渲染", "kind": "3D & MATERIAL", "size": "tall", "image": null, "video": null, "description": "三维建模与渲染作品预留位置，真实作品与说明待补充。" },
+    { "id": "photography", "title": "在场的片刻", "category": "摄影", "kind": "PHOTOGRAPHY", "size": "regular", "image": null, "video": null, "description": "摄影作品预留位置，真实照片与拍摄信息待补充。" },
+    { "id": "aigc", "title": "想象的运动轨迹", "category": "AIGC", "kind": "AIGC ANIMATION", "size": "regular", "image": null, "video": null, "description": "AIGC 动画预留位置，实际视频、创作过程与工具说明待补充。" },
+    { "id": "film", "title": "让叙事发生", "category": "视频", "kind": "MOVING IMAGE", "size": "regular", "image": null, "video": null, "description": "视频作品预留位置，实际视频与创作介绍待补充。" },
+    { "id": "experiment", "title": "未完成的可能性", "category": "设计实验", "kind": "DESIGN EXPLORATION", "size": "regular", "image": null, "video": null, "description": "其他设计实验预留位置，实际作品与实验记录待补充。" }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-01T08:43:23.209Z",
+  "files": {
+    "resume": {
+      "key": "resume.pdf",
+      "name": "叶舒玥-简历.pdf",
+      "title": "个人简历 PDF",
+      "type": "application/pdf",
+      "available": true,
+      "path": "encrypted/resume-8740322f4e05b0ad.pfe",
+      "encryptedSize": 361639
+    },
+    "peopleos-pitch": {
+      "key": "peopleos-pitch.pdf",
+      "name": "PeopleOS-路演PPT.pdf",
+      "title": "PeopleOS 路演 PPT",
+      "type": "application/pdf",
+      "available": true,
+      "path": "encrypted/peopleos-pitch-e963351fa8871a67.pfe",
+      "encryptedSize": 6398620
+    },
+    "peopleos-source": {
+      "key": "peopleos-source.link.json",
+      "name": "PeopleOS-网盘入口.json",
+      "title": "PeopleOS 项目文件",
+      "type": "application/vnd.portfolio.netdisk+json",
+      "kind": "netdisk",
+      "available": true,
+      "path": "encrypted/peopleos-source-ef36b53808006002.pfe",
+      "encryptedSize": 386
+    }
+  }
+}

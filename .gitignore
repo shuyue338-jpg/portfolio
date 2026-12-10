@@ -1,0 +1,16 @@
+node_modules/
+.npm-cache/
+dist/
+*.log
+.DS_Store
+tmp/
+private/
+.dev.vars*
+.env.local
+.env.*.local
+.wrangler/
+.env
+.env.*
+*.pem
+*.key
+server/

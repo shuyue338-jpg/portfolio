@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>唇游深海 · 在线体验</title>
+    <meta name="description" content="唇游深海互动游戏：通过抿嘴、抗阻和吹气探索海底，也可使用键盘演示。" />
+    <link rel="icon" href="assets/favicon.webp" type="image/webp" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/ui.css" />
+    <link rel="stylesheet" href="css/loading.css" />
+    <link rel="preload" href="assets/fonts/dingding.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/qihei.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/video/开屏图动画-封面.webp" as="image" />
+    <style id="boot-css">
+      /* 首帧的等待画面。样式内联，不依赖任何外部文件 —— 慢网下用户先看到
+         这一屏，再等主界面。色值走 token，取不到时用深蓝兜底。 */
+      .boot {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: grid;
+        place-items: center;
+        background: var(--page-bg, #0c0f32);
+        transition: opacity 0.45s ease;
+      }
+      .boot.is-done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .boot-inner {
+        display: grid;
+        justify-items: center;
+        gap: 18px;
+      }
+      .boot-title {
+        margin: 0;
+        font: 400 22px/1.2 sans-serif;
+        letter-spacing: 0.32em;
+        color: rgba(223, 243, 255, 0.92);
+      }
+      .boot-line {
+        display: block;
+        width: 132px;
+        height: 2px;
+        border-radius: 2px;
+        overflow: hidden;
+        background: rgba(223, 243, 255, 0.16);
+        position: relative;
+      }
+      .boot-line::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 42%;
+        background: linear-gradient(
+          90deg,
+          rgba(160, 230, 255, 0),
+          rgba(160, 230, 255, 0.85),
+          rgba(160, 230, 255, 0)
+        );
+        animation: boot-slide 1.15s linear infinite;
+      }
+      .boot-hint {
+        margin: 0;
+        font: 400 12px/1.5 sans-serif;
+        letter-spacing: 0.16em;
+        color: rgba(223, 243, 255, 0.55);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .boot.is-slow .boot-hint {
+        opacity: 1;
+      }
+      @keyframes boot-slide {
+        from {
+          transform: translateX(-120%);
+        }
+        to {
+          transform: translateX(340%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-line::after {
+          animation-duration: 3s;
+        }
+      }
+    </style>
+    <style>
+      /* ============================================================
+         以下仅服务「尚未做视觉」的页面，保持灰阶占位外观。
+         已做视觉的页面不使用 .screen 这一层，因此不受影响。
+         ============================================================ */
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--page-bg);
+        color: var(--legacy-text);
+        font-family: sans-serif;
+        overflow: hidden;
+      }
+
+      .screen {
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        padding: 24px;
+        background: var(--legacy-bg);
+        color: var(--legacy-text);
+        font-family: sans-serif;
+      }
+
+      .screen button {
+        display: block;
+        width: 100%;
+        background: var(--legacy-box);
+        color: var(--legacy-text);
+        border: 2px solid var(--legacy-border);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .screen button:disabled {
+        color: var(--legacy-border);
+        cursor: not-allowed;
+      }
+
+      .screen .level-cleared {
+        border-style: dashed;
+        font-weight: bold;
+      }
+
+      .screen .level-locked {
+        border-style: dotted;
+      }
+
+      .screen button:focus-visible {
+        outline: 2px solid var(--legacy-border);
+      }
+
+      .overlay-card {
+        width: 100%;
+        background: var(--legacy-box);
+        border: 2px solid var(--legacy-border);
+      }
+
+      ::selection {
+        background: var(--legacy-box);
+        color: var(--legacy-text);
+      }
+    </style>
+  </head>
+  <body class="portfolio-page">
+    <nav class="portfolio-nav" aria-label="作品导航">
+      <a href="../../project.html?id=multimodal-play">← 返回作品</a>
+      <details><summary>体验说明</summary><div class="portfolio-help">
+        <strong>唇游深海</strong>
+        <p>长按数字键 1 进入游戏。1 = 抿嘴，2 = 抗阻，3 = 吹气；松开即结束动作。也可长按下方演示按钮。</p>
+        <p>连接训练器：使用桌面 Chrome / Edge，在 HTTPS 或本机地址打开，点击右下角「设备」，连接 USB 并按提示校准。</p>
+        <p>游戏进度保存在当前浏览器。建议横屏体验。</p>
+      </div></details>
+    </nav>
+    <div class="portfolio-controls" role="group" aria-label="长按模拟动作">
+      <span>长按演示</span>
+      <button type="button" data-demo-key="1">1 抿嘴</button>
+      <button type="button" data-demo-key="2">2 抗阻</button>
+      <button type="button" data-demo-key="3">3 吹气</button>
+    </div>
+    <div class="boot" id="boot" aria-hidden="true">
+      <div class="boot-inner">
+        <p class="boot-title">唇游深海</p>
+        <span class="boot-line"></span>
+        <p class="boot-hint">正在准备素材，网络较慢时需要多等一会儿</p>
+      </div>
+    </div>
+    <main class="stage">
+      <!-- 底图视频常驻层，一族一条：
+             --c2 = 主界面 + 设置/成就/外观/图鉴
+             --p  = 家长端 P1 本周概览 + P2 历史记录
+           放在 screen-root 外面是为了跨屏不重建：一族内部来回跳时，
+           背景是同一条流，不重播、不回到第 0 帧。
+           两条都默认不 autoplay —— 由 js/app.js 在真正进入这一族时才 play()，
+           离开就 pause()，同时把 .stage 的 data-bg 切走让对应那条淡出。 -->
+      <div class="scene-bg-layer scene-bg-layer--c2" id="scene-bg-layer" aria-hidden="true">
+        <video
+          class="scene-bg c2-bg"
+          src="assets/video/主界面底图动画.mp4"
+          poster="assets/video/主界面底图动画-封面.webp"
+          preload="none"
+          muted
+          loop
+          playsinline
+        ></video>
+      </div>
+      <!-- 家长端（P1 本周概览 / P2 历史记录）共用这一条。
+           和 C2 那条同理：两页之间切只切 opacity，视频不重播、不回第 0 帧。
+           尺寸走 --p1-bg-*（1600×900，左右各溢出 80，16:9 无变形铺满）。 -->
+      <div class="scene-bg-layer scene-bg-layer--p" id="p-bg-layer" aria-hidden="true">
+        <video
+          class="scene-bg p1-bg"
+          src="assets/video/家长端底图动画.mp4"
+          poster="assets/video/家长端底图动画-封面.webp"
+          preload="none"
+          muted
+          loop
+          playsinline
+        ></video>
+      </div>
+      <!-- C2 家族的常驻角色层。切到设置 / 成就 / 图鉴时元素不重建，
+           视频继续播放；离开这一族才暂停。图鉴切换角色也只更换这一个源。 -->
+      <div class="character-stage" id="character-stage" data-visible="false" aria-hidden="true">
+        <video preload="none" muted loop playsinline></video>
+        <img hidden alt="" draggable="false">
+      </div>
+      <div class="bgm-layer" aria-hidden="true">
+        <audio data-slot="a" preload="none" loop></audio>
+        <audio data-slot="b" preload="none" loop></audio>
+      </div>
+
+      <div id="screen-root" class="screen-root" aria-live="polite"></div>
+      <div id="overlay-root" class="overlay-root"></div>
+    </main>
+
+    <link rel="stylesheet" href="css/level-01.css">
+    <link rel="stylesheet" href="css/screens.css">
+    <link rel="stylesheet" href="css/gameplay.css">
+    <link rel="stylesheet" href="portfolio.css">
+    <svg class="cutout-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+      <filter id="cutout-large" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="3" result="inset"/><feGaussianBlur in="inset" stdDeviation=".35" result="edge"/><feComposite in="SourceGraphic" in2="edge" operator="in"/></filter>
+      <filter id="cutout-small" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius=".8" result="inset"/><feGaussianBlur in="inset" stdDeviation=".25" result="edge"/><feComposite in="SourceGraphic" in2="edge" operator="in"/></filter>
+    </defs></svg>
+
+    <script src="js/config.js"></script>
+    <script src="js/levels/configs.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/ui/audio.js"></script>
+    <script src="js/ui/character.js"></script>
+    <script src="js/ui/sea.js"></script>
+    <script src="js/ui/input.js"></script>
+    <script src="js/ui/input-compat.js"></script>
+    <script src="js/ui/hardware-signal.js"></script>
+    <script src="js/ui/hardware.js"></script>
+    <script src="js/ui/mouth-icons.js"></script>
+    <script src="js/levels/terrain.js"></script>
+    <script src="js/levels/chapter-art.js"></script>
+    <script src="js/levels/encounter-scenes.js"></script>
+    <script src="js/levels/markup.js"></script>
+    <script src="js/ui/resources.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui/icons.js"></script>
+    <script src="js/ui/scene.js"></script>
+    <script src="js/screens/c1_splash.js"></script>
+    <script src="js/screens/c2_home.js"></script>
+    <script src="js/screens/c3_chapter.js"></script>
+    <script src="js/level-01.js"></script>
+    <script src="js/screens/c4_play.js"></script>
+    <script src="js/screens/c5_result.js"></script>
+    <script src="js/screens/intro.js"></script>
+    <script src="js/screens/c2-2_achievements.js"></script>
+    <script src="js/screens/c2-3_skins.js"></script>
+    <script src="js/screens/c2-4_collection.js"></script>
+    <script src="js/screens/c2-1_settings.js"></script>
+    <script src="js/screens/parent_data.js"></script>
+    <script src="js/screens/p1_overview.js"></script>
+    <script src="js/screens/p2_plan.js"></script>
+    <script src="js/screens/p3_records.js"></script>
+    <script src="js/screens/l2_calibration.js"></script>
+    <script src="portfolio.js"></script>
+  </body>
+</html>

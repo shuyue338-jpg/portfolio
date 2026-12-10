@@ -1,0 +1,30 @@
+.stage-touch-glow {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (width > 760px) and (any-hover: hover) and (any-pointer: fine) {
+  .stage-art .floating-media {
+    translate: var(--touch-translate, none);
+    rotate: var(--touch-rotation, none);
+  }
+
+  .stage-touch-paper {
+    background: radial-gradient(ellipse 38% 32% at var(--touch-spot, 50% 50%),
+      rgb(226 255 245 / .26), rgb(157 218 208 / .08) 54%, transparent 100%);
+  }
+
+  @supports (mask-composite: exclude) {
+    .stage-touch-rim {
+      inset: 0;
+      margin: -1px;
+      padding: 2px;
+      border-radius: inherit;
+      background: radial-gradient(ellipse 42% 42% at var(--touch-spot, 50% 0%),
+        rgb(225 255 246 / .84), rgb(156 218 204 / .35) 48%, transparent 100%);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+  }
+}

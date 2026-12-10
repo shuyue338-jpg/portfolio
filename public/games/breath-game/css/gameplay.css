@@ -1,0 +1,993 @@
+/* 场景表现：背景拼接、遭遇、角色姿态与透明边缘。 */
+
+/* Tile actual painted scenery over actual scenery. No sampled solid-color seam band. */
+
+.level-stage {
+  width: 100%;
+  height: 100%;
+}
+
+.level-stage .ocean__track {
+  transform: translate3d(calc(var(--background-travel,0) * -1 * var(--du)),0,0);
+}
+
+.level-stage .ocean__background {
+  flex: 0 0 var(--background-width,100vw);
+  width: var(--background-width,100vw);
+  margin: 0;
+  mask-image: none;
+  object-fit: fill;
+}
+
+.level-stage .ocean__background:nth-child(even) {
+  transform: none;
+}
+
+/* Painted joins connect forward-facing tiles without reflected twin landforms. */
+
+.ocean__seam {
+  position: absolute;
+  top: 0;
+  left: calc(var(--seam-tile) * var(--background-width));
+  width: var(--background-width);
+  height: 100%;
+  object-fit: fill;
+  mask-image: linear-gradient(to right,transparent 32%,#000 38%,#000 62%,transparent 68%);
+  filter: brightness(var(--join-light,1)) saturate(var(--join-color,1));
+}
+
+.level-stage[data-level="9"] .ocean__seam {
+  mask-image: linear-gradient(to right,transparent 39%,#000 44%,#000 56%,transparent 61%);
+  filter: brightness(.9) saturate(.94);
+}
+
+.level-stage[data-level="7"] .ocean__seam,.level-stage[data-level="8"] .ocean__seam {
+  --join-color: .94;
+}
+
+/* Preserve each chapter's painted palette instead of applying a shared blue wash. */
+
+.level-stage[data-level] .ocean__background {
+  filter: none;
+}
+
+.level-stage .ocean__glow {
+  opacity: .18;
+}
+
+.level-stage .ocean__rays {
+  opacity: .12;
+}
+
+.level-stage[data-level="7"] .ocean__rays,
+.level-stage[data-level="8"] .ocean__rays,
+.level-stage[data-level="9"] .ocean__rays {
+  display: none;
+}
+
+.level-stage[data-level="7"] .ocean__background,
+.level-stage[data-level="8"] .ocean__background,
+.level-stage[data-level="9"] .ocean__background {
+  filter: saturate(.94);
+}
+
+.scr-c3[data-screen="C3-3"] .c3-bg,
+.sea-result-backdrop img[src="assets/海域3底图.webp"] {
+  filter: saturate(.92);
+}
+
+/* Main artwork carries the terrain; every root belongs to its own material. */
+
+.encounter[data-story-kind] > .encounter__terrain,
+.encounter[data-story-kind] > .encounter__scene,
+.encounter[data-story-kind] > .encounter__ground,
+.encounter[data-story-kind] > .encounter-route {
+  display: none !important;
+}
+
+.encounter[data-story-kind]::after {
+  display: none !important;
+}
+
+.story-world {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  --stone-face: #6a91a4;
+  --stone-light: #91acb8;
+  --stone-shadow: #486d82;
+}
+
+.story-world--canyon {
+  --stone-face: #5d8589;
+  --stone-light: #87a4a0;
+  --stone-shadow: #355e69;
+}
+
+.story-world--cave {
+  --stone-face: #71658b;
+  --stone-light: #9887ae;
+  --stone-shadow: #514769;
+}
+
+.story-image {
+  position: absolute;
+  left: calc(var(--sx) * var(--du));
+  top: calc(var(--sy) * var(--du));
+  width: calc(var(--sw) * var(--du));
+  height: calc(var(--sh) * var(--du));
+  display: block;
+  object-fit: fill;
+  filter: url(#cutout-small);
+}
+
+.story-art {
+  position: absolute;
+  left: 0;
+  top: calc(-320 * var(--du));
+  width: calc(440 * var(--du));
+  height: calc(800 * var(--du));
+  overflow: visible;
+}
+
+.story-art path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story-solid {
+  z-index: 2;
+}
+
+/* Different video poses must not overlap as two translucent dolphins. */
+
+.reef-ceiling-root {
+  position: absolute;
+  left: calc(-500 * var(--du));
+  top: calc(-1230 * var(--du));
+  width: calc(1440 * var(--du));
+  height: calc(1000 * var(--du));
+  z-index: 0;
+}
+
+.reef-hanging-coral {
+  position: absolute;
+  inset: 0;
+  transform: scaleY(-1);
+  transform-origin: 0 0;
+}
+
+.reef-hanging-coral .story-solid {
+  transform-origin: 50% var(--canopy-root);
+  transform: rotate(calc(var(--story-open,0) * -7deg));
+}
+
+.story-root-part {
+  z-index: 3;
+  clip-path: inset(calc(var(--root-cut,83%) - 2%) 0 0);
+}
+
+.story-crown {
+  z-index: 2;
+  clip-path: inset(0 0 calc(100% - var(--root-cut,83%)));
+  transform-origin: 50% var(--root-cut,83%);
+  transform: rotate(calc(var(--story-open,0) * 3deg));
+}
+
+.story-rooted--fan .story-crown {
+  transform: rotate(calc(var(--story-open,0) * -4deg));
+}
+
+.story-rooted--sponge .story-crown {
+  transform: rotate(calc(var(--story-open,0) * 2deg));
+}
+
+.story-rooted--anemone .story-crown {
+  transform: rotate(calc(var(--story-open,0) * -5deg));
+}
+
+.story-rooted--bloom .story-crown {
+  transform: rotate(calc(var(--story-open,0) * -2deg));
+  filter: url(#cutout-small) brightness(calc(.92 + var(--story-progress,0) * .15));
+}
+
+.story-clam-closed {
+  z-index: 2;
+  opacity: calc(1 - var(--story-open,0));
+}
+
+.story-clam-open {
+  z-index: 3;
+  opacity: var(--story-open,0);
+}
+
+.story-weeds {
+  z-index: 4;
+}
+
+.story-leaf {
+  fill: #5d9a89;
+  stroke: #a7c2ad;
+  stroke-width: .6;
+}
+
+.story-leaf--1 {
+  fill: #84b39b;
+}
+
+.story-leaf--2 {
+  fill: #50818d;
+  stroke: #98b4b4;
+}
+
+.story-life {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform: translate(calc(var(--life-x,0) * var(--du)),calc(var(--life-y,0) * var(--du))) rotate(var(--life-turn,0deg));
+}
+
+.story-life > img {
+  animation: storyFishIdle 3s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.encounter.is-near .story-life > img {
+  animation-play-state: running;
+}
+
+.story-life--jellyfish > img {
+  animation-name: storyJellyIdle;
+  animation-duration: 2.8s;
+}
+
+.story-life--crab > img {
+  animation-name: storyCrabIdle;
+  animation-duration: 2.6s;
+}
+
+.story-life--pufferfish > img {
+  transform: scale(var(--life-scale,1));
+  transform-origin: 0 46%;
+}
+
+.story-engaged .story-life > img {
+  animation-name: storyFishReact;
+  animation-duration: 1.1s;
+}
+
+.story-engaged .story-life--jellyfish > img {
+  animation-name: storyJellyReact;
+}
+
+.story-engaged .story-life--crab > img {
+  animation-name: storyCrabReact;
+  animation-duration: .9s;
+}
+
+.story-engaged .story-life--pufferfish > img,
+.story-engaged .story-life--anglerfish > img {
+  animation-name: storyChallenge;
+  animation-duration: 1.65s;
+}
+
+.story-life--seahorse > img {
+  animation-name: storySeahorse;
+  animation-duration: 3.3s;
+}
+
+.story-engaged .story-life--seahorse > img {
+  animation-name: storySeahorseReact;
+  animation-duration: 1.4s;
+}
+
+.story-pearl-pickup {
+  position: absolute;
+  z-index: 15;
+  width: calc(88 * var(--du));
+  height: calc(88 * var(--du));
+  pointer-events: none;
+  background: url("../assets/encounters/pearl.webp") center/contain no-repeat;
+  filter: drop-shadow(0 0 calc(6 * var(--du)) #effffa88);
+}
+
+.story-reward-pickup {
+  position: absolute;
+  left: 72%;
+  top: 48%;
+  z-index: 16;
+  object-fit: contain;
+  pointer-events: none;
+  filter: url(#cutout-small) drop-shadow(0 0 calc(12 * var(--du)) #f6eaff88);
+}
+
+.level-goal.is-collected>img {
+  visibility: hidden;
+}
+
+.level-goal.is-collected .discovery-glow {
+  opacity: 0;
+  transition: opacity .6s;
+  animation: none;
+}
+
+.level-goal:not(.is-collected)>img {
+  animation: rewardAwait 3s ease-in-out infinite;
+}
+
+@keyframes rewardAwait {
+  0%,100% {
+    translate: 0 0;
+    rotate: -3deg;
+  }
+
+  50% {
+    translate: 0 calc(-16 * var(--du));
+    rotate: 3deg;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .level-goal:not(.is-collected)>img {
+    animation: none;
+  }
+}
+
+.sea-result-pearls {
+  position: absolute;
+  top: calc(320 * var(--du));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(12 * var(--du));
+  margin: 0;
+  font-size: calc(20 * var(--du));
+  color: var(--on-g-2);
+  white-space: nowrap;
+}
+
+.sea-result-pearls i {
+  width: calc(32 * var(--du));
+  height: calc(32 * var(--du));
+  background: url("../assets/encounters/pearl.webp") center/contain no-repeat;
+}
+
+.sea-result-pearls span:last-child {
+  margin-left: 8px;
+}
+
+.story-resolved .story-life {
+  animation: storySwimAway 2.7s cubic-bezier(.25,.55,.45,1) both;
+}
+
+.story-resolved .story-life--crab {
+  animation-name: storyCrabLeave;
+  animation-duration: 2.3s;
+}
+
+.story-resolved .story-life--pufferfish {
+  animation-duration: 2.3s;
+}
+
+.story-resolved .story-life--anglerfish {
+  animation-duration: 3.1s;
+}
+
+.story-pressure {
+  z-index: 4;
+}
+
+.story-pressure-bubble {
+  fill: #d3e8e7;
+  fill-opacity: .12;
+  stroke: #d4e8e6;
+  stroke-width: 2;
+  opacity: calc(.55 * (1 - var(--bubble-release,0)));
+  transform: translate(calc(var(--bubble-release,0) * 57px),calc(var(--bubble-release,0) * -83px));
+}
+
+.story-sediment-art {
+  z-index: 3;
+}
+
+.story-sediment {
+  fill: #9eaaa9;
+  opacity: calc(.28 * (1 - var(--story-open,0)));
+  transform: translateX(calc(var(--story-open,0) * 43px));
+}
+
+.story-world--cave .story-sediment {
+  fill: #8d83a1;
+}
+
+.story-sediment-art--geode .story-sediment {
+  opacity: calc(.34 * (1 - var(--story-open,0)));
+}
+
+.story-fragments {
+  z-index: 4;
+  clip-path: inset(0 -80px 55px);
+}
+
+.story-loose-fragment {
+  fill: var(--stone-shadow);
+  translate: calc(var(--fragment-x,0) * 1px) calc(var(--fragment-y,0) * 1px);
+  rotate: var(--fragment-turn,0deg);
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+.story-fragment-face {
+  fill: var(--stone-face);
+}
+
+.story-sockets {
+  z-index: 4;
+}
+
+.story-socket-fill {
+  fill: #b7d3dc;
+  opacity: calc(var(--node-charge,0) * .7);
+}
+
+.story-crystal-foot {
+  z-index: 4;
+}
+
+.story-foot-shadow {
+  fill: #65587e;
+}
+
+.story-foot-face {
+  fill: #9a80a6;
+}
+
+.story-ceiling-shaft {
+  position: absolute;
+  left: calc(-600 * var(--du));
+  top: calc(-1800 * var(--du));
+  width: calc(1640 * var(--du));
+  height: calc(1660 * var(--du));
+  z-index: 4;
+}
+
+.story-shaft-face {
+  fill: #9582c4;
+}
+
+.story-shaft-light {
+  fill: #b09bd8;
+}
+
+.story-shaft-shade {
+  fill: #8573b7;
+}
+
+.story-shaft-fracture {
+  fill: #9d89ca;
+  opacity: .5;
+}
+
+.story-hanging-prism {
+  z-index: 3;
+  transform: rotate(180deg);
+  filter: url(#cutout-small) saturate(.88) brightness(calc(.9 + var(--story-progress,0) * .12));
+}
+
+/* A narrow lit edge and a small water-coloured shadow separate usable silhouettes.
+   Keep the rooted illustration together so its moving crown has no outlined cut. */
+
+.story-world {
+  --story-rim: rgba(248,255,253,.88);
+  --story-side: rgba(241,255,253,.64);
+  --story-shade: rgba(26,69,104,.4);
+  --story-edge: drop-shadow(0 calc(-1.5 * var(--du)) calc(.65 * var(--du)) var(--story-rim)) drop-shadow(calc(-1.1 * var(--du)) 0 calc(.5 * var(--du)) var(--story-side)) drop-shadow(calc(.85 * var(--du)) calc(1.7 * var(--du)) calc(1.8 * var(--du)) var(--story-shade));
+}
+
+.story-world--canyon {
+  --story-rim: rgba(255,251,237,.88);
+  --story-side: rgba(246,255,250,.64);
+  --story-shade: rgba(20,64,78,.42);
+}
+
+.story-world--cave {
+  --story-rim: rgba(255,248,255,.84);
+  --story-side: rgba(250,243,255,.62);
+  --story-shade: rgba(43,31,80,.42);
+}
+
+.story-rooted {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  filter: var(--story-edge);
+}
+
+.story-world .story-solid,
+.story-world .story-clam-closed,
+.story-world .story-clam-open,
+.story-world .story-creature {
+  filter: url(#cutout-small) var(--story-edge);
+}
+
+/* The two shell frames sum to one opaque body throughout their cross-fade. */
+
+.encounter[data-story-kind="common-clam"] > .story-world {
+  isolation: isolate;
+}
+
+.story-world .story-clam-closed,
+.story-world .story-clam-open {
+  mix-blend-mode: plus-lighter;
+}
+
+.story-world .story-hanging-prism {
+  filter: url(#cutout-small) saturate(.88) brightness(calc(.9 + var(--story-progress,0) * .12)) var(--story-edge);
+}
+
+.story-weeds {
+  filter: var(--story-edge);
+}
+
+.story-ceiling-shaft .story-shaft-face {
+  stroke: var(--story-side);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+  paint-order: stroke fill;
+}
+
+@keyframes storyFishIdle {
+  0%,100% {
+    translate: 0 0;
+    rotate: -1.5deg;
+  }
+
+  50% {
+    translate: calc(-5 * var(--du)) calc(-11 * var(--du));
+    rotate: 1.5deg;
+  }
+}
+
+@keyframes storyChallenge {
+  0%,100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  25% {
+    translate: calc(5 * var(--du)) calc(-3 * var(--du));
+    rotate: 2deg;
+  }
+
+  47% {
+    translate: calc(-24 * var(--du)) 0;
+    rotate: -5deg;
+  }
+
+  70% {
+    translate: calc(-7 * var(--du)) calc(3 * var(--du));
+    rotate: 0deg;
+  }
+}
+
+@keyframes storySeahorse {
+  0%,100% {
+    translate: 0 0;
+    rotate: -2deg;
+  }
+
+  50% {
+    translate: calc(4 * var(--du)) calc(-13 * var(--du));
+    rotate: 3deg;
+  }
+}
+
+@keyframes storySeahorseReact {
+  0%,100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  50% {
+    translate: calc(18 * var(--du)) calc(-15 * var(--du));
+    rotate: 8deg;
+  }
+}
+
+@keyframes storyFishReact {
+  0%,100% {
+    translate: 0 0;
+    rotate: -2deg;
+  }
+
+  50% {
+    translate: calc(-4 * var(--du)) calc(-4 * var(--du));
+    rotate: 1deg;
+  }
+}
+
+@keyframes storyJellyIdle {
+  0%,100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+
+  50% {
+    translate: 0 calc(-9 * var(--du));
+    scale: 1.055 .945;
+  }
+}
+
+@keyframes storyJellyReact {
+  0%,100% {
+    translate: 0 0;
+    scale: 1.035 .965;
+  }
+
+  50% {
+    translate: calc(-14 * var(--du)) calc(-16 * var(--du));
+    scale: .92 1.08;
+  }
+}
+
+@keyframes storyCrabIdle {
+  0%,100% {
+    translate: 0 0;
+    rotate: -.8deg;
+  }
+
+  50% {
+    translate: calc(-3 * var(--du)) calc(-2 * var(--du));
+    rotate: 1deg;
+  }
+}
+
+@keyframes storyCrabReact {
+  0%,100% {
+    translate: 0 0;
+    rotate: -2deg;
+  }
+
+  50% {
+    translate: calc(-7 * var(--du)) calc(-8 * var(--du));
+    rotate: 4deg;
+  }
+}
+
+@keyframes storySwimAway {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+  }
+
+  30% {
+    translate: calc(72 * var(--du)) calc(-76 * var(--du));
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 1;
+  }
+
+  100% {
+    translate: calc(390 * var(--du)) calc(-140 * var(--du));
+    opacity: 0;
+  }
+}
+
+@keyframes storyCrabLeave {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+  }
+
+  36% {
+    translate: calc(63 * var(--du)) calc(122 * var(--du));
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 1;
+  }
+
+  100% {
+    translate: calc(365 * var(--du)) calc(127 * var(--du));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .story-world * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Shared shell silhouette; identical tint for the open and closed poses. */
+
+[data-story-level="1"] {
+  --shell-hue: 95deg;
+  --life-hue: -8deg;
+}
+
+[data-story-level="2"] {
+  --shell-hue: 120deg;
+  --life-hue: 8deg;
+}
+
+[data-story-level="3"] {
+  --shell-hue: 145deg;
+  --life-hue: 0deg;
+}
+
+[data-story-level="4"] {
+  --shell-hue: -15deg;
+  --life-hue: -55deg;
+}
+
+[data-story-level="5"] {
+  --shell-hue: 12deg;
+  --life-hue: -38deg;
+}
+
+[data-story-level="6"] {
+  --shell-hue: 28deg;
+  --life-hue: -25deg;
+}
+
+[data-story-level="7"] {
+  --shell-hue: 100deg;
+  --life-hue: 12deg;
+}
+
+[data-story-level="8"] {
+  --shell-hue: 116deg;
+  --life-hue: 23deg;
+}
+
+[data-story-level="9"] {
+  --shell-hue: 132deg;
+  --life-hue: 34deg;
+}
+
+.story-world .story-clam-closed,.story-world .story-clam-open {
+  filter: url(#cutout-small) hue-rotate(var(--shell-hue,0deg)) saturate(.88) var(--story-edge);
+}
+
+.story-world .story-creature {
+  filter: url(#cutout-small) hue-rotate(var(--life-hue,0deg)) var(--story-edge);
+}
+
+.story-ceiling-integrated {
+  filter: url(#cutout-small) brightness(calc(1 + var(--story-progress,0) * .045)) var(--story-edge);
+}
+
+/* A single camera and hero pose; foreground terrain stays rooted in the seabed. */
+
+.level-stage .hero-wrap,
+.level-stage[data-action][data-state] .hero-wrap {
+  left: calc(160 * var(--du));
+  top: calc(340 * var(--du));
+  width: calc(360 * var(--du));
+  height: calc(360 * var(--du));
+  margin: 0;
+  animation: none !important;
+  transition: none;
+  transform: translateY(calc(var(--hero-y,0) * var(--du))) rotate(calc(var(--hero-tilt,0) * 1deg));
+}
+
+.level-stage .journey {
+  top: calc(35 * var(--du));
+}
+
+.level-stage .encounter {
+  width: calc(440 * var(--du));
+  height: calc(380 * var(--du));
+  bottom: calc(120 * var(--du));
+  transition: opacity .3s;
+}
+
+.level-stage[data-level] .encounter__scene {
+  transform: none;
+  filter: none;
+}
+
+.level-stage .encounter__scene::before,.level-stage .encounter::after {
+  display: none;
+}
+
+.level-stage {
+  --terrain-height: 526;
+  --terrain-top: -66;
+  --terrain-foot: 17;
+}
+
+.level-stage[data-level="4"],.level-stage[data-level="5"],.level-stage[data-level="6"] {
+  --terrain-height: 489;
+  --terrain-top: -4;
+  --terrain-foot: 24;
+}
+
+.level-stage[data-level="7"],.level-stage[data-level="8"],.level-stage[data-level="9"] {
+  --terrain-height: 638;
+  --terrain-top: -113;
+  --terrain-foot: 25;
+}
+
+.level-stage .encounter__terrain {
+  position: absolute;
+  left: 0;
+  top: calc(var(--terrain-top) * var(--du));
+  width: 100%;
+  height: calc(var(--terrain-height) * var(--du));
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.level-stage .encounter__ground {
+  position: absolute;
+  left: -12%;
+  bottom: calc(-12 * var(--du));
+  width: 124%;
+  height: calc(60 * var(--du));
+  opacity: .85;
+  fill: var(--ground-color,#5b9bba);
+}
+
+.level-stage[data-level="4"],.level-stage[data-level="5"],.level-stage[data-level="6"] {
+  --ground-color: #236d7b;
+}
+
+.level-stage[data-level="7"],.level-stage[data-level="8"],.level-stage[data-level="9"] {
+  --ground-color: #494e94;
+}
+
+.level-stage .encounter--resist .encounter__scene>img {
+  display: none;
+}
+
+.level-stage .encounter--resist .encounter__terrain {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.level-stage .encounter__ground {
+  display: none;
+}
+
+.level-stage .encounter--blow .encounter__terrain {
+  height: calc(110 * var(--du));
+  top: auto;
+  bottom: calc(var(--terrain-foot) * -1 * var(--du));
+  opacity: 1;
+  filter: saturate(.8);
+}
+
+.level-stage[data-level] .encounter--blow .encounter__scene>img {
+  height: calc(330 * var(--du));
+  width: calc(190 * var(--du));
+  left: calc(32 * var(--du));
+  bottom: calc(12 * var(--du));
+  object-fit: fill;
+  clip-path: none;
+  transform-origin: 50% 100%;
+  opacity: 1;
+  animation: none;
+  transform: translateX(calc(var(--action-progress,0) * -90 * var(--du))) rotate(calc(var(--action-progress,0) * -65deg));
+  transition: transform .16s linear;
+}
+
+.level-stage[data-level] .encounter--blow .encounter__scene>img:nth-of-type(even) {
+  left: calc(220 * var(--du));
+  transform: translateX(calc(var(--action-progress,0) * 90 * var(--du))) rotate(calc(var(--action-progress,0) * 65deg));
+}
+
+.level-stage[data-level] .encounter--blow .encounter__scene>img:nth-of-type(3) {
+  left: calc(135 * var(--du));
+  height: calc(290 * var(--du));
+  opacity: calc(1 - var(--action-progress,0));
+  transform: scaleY(calc(1 - var(--action-progress,0) * .8));
+}
+
+.level-stage .world__layer--back {
+  opacity: .55;
+  filter: saturate(.75);
+}
+
+.level-stage .world__layer--front {
+  opacity: .85;
+}
+
+.level-stage .hero-state {
+  transition: opacity .08s linear;
+}
+
+.level-stage .level-goal {
+  transition: opacity .55s;
+}
+
+.level-stage .action-demo {
+  background: transparent !important;
+  border: 0;
+}
+
+.level-stage .action-demo .mouth-action-icon {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  fill: none;
+  stroke: white;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.level-stage .action-demo[data-demo="mouth"] [data-mouth-icon="mouth"],
+.level-stage .action-demo[data-demo="resist"] [data-mouth-icon="resist"],
+.level-stage .action-demo[data-demo="blow"] [data-mouth-icon="blow"] {
+  display: block;
+}
+
+.level-stage .action-demo .prep-lips {
+  fill: rgba(255,255,255,.1);
+}
+
+.level-stage .mission-discovery {
+  display: none;
+}
+
+.level-stage .blow-stream {
+  left: calc(430 * var(--du));
+  top: calc(430 * var(--du));
+  width: calc(400 * var(--du));
+  height: calc(160 * var(--du));
+}
+
+/* 返回键使用页面的 1440×900 坐标，独立于关卡的 1600×900 运动尺度。 */
+
+.level-stage .level-back {
+  left: calc(47 / 1440 * 100%);
+  top: calc(793 / 900 * 100%);
+  width: calc(70 / 1440 * 100%);
+  height: calc(70 / 900 * 100%);
+}
+
+.level-stage .level-back svg {
+  width: calc(33 / 70 * 100%);
+  height: calc(33 / 70 * 100%);
+}
+
+/* Quiet planted scenery; only interactive leaves bend, with their roots fixed. */
+
+.level-stage .flora--seaweed {
+  animation: none;
+  transform: none;
+  will-change: auto;
+}
+
+/* Alpha-only edge inset preserves pale bellies and highlights inside each illustration. */
+
+.cutout-defs {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.character-stage>img {
+  filter: url(#cutout-large);
+}
+
+.coll-thumb img,.story-creature,.level-goal img {
+  filter: url(#cutout-small);
+}
+
+.coll-cell.is-undiscovered .coll-thumb img {
+  filter: url(#cutout-small) saturate(0);
+}

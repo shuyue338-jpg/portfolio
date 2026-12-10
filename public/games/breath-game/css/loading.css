@@ -1,0 +1,5 @@
+/* Keep the previous complete scene until the next page can paint together. */
+.scr.is-preparing { visibility:hidden; pointer-events:none; }
+.scr.is-preparing *, .scr.is-preparing *::before, .scr.is-preparing *::after { animation-play-state:paused!important; }
+.scr-c1.is-preparing > .c1-cam { visibility:visible; }
+.screen-ghost.is-cover { visibility:visible; opacity:1!important; animation:none!important; }

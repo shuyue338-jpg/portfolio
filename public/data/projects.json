@@ -1,0 +1,618 @@
+{
+  "profile": {
+    "name": null,
+    "welcome": "Welcome.",
+    "siteIntroduction": "这里收录了我在游戏交互、人本 AI 与工业设计中的探索。欢迎了解我的作品、经历与设计思考。",
+    "introduction": "关注游戏交互、人本 AI 与工业设计，探索人与技术之间的设计可能。",
+    "education": "上海交通大学 · 工业设计",
+    "background": "拥有机械工程与工业设计的跨学科经历，关注实体产品、数字界面与人的体验。",
+    "internship": { "company": "恩格尔", "description": null },
+    "skills": [],
+    "games": [],
+    "focus": "游戏交互 / 人本 AI / 工业设计",
+    "cv": null,
+    "cvFileId": "resume",
+    "contact": null
+  },
+  "projects": [
+    {
+      "id": "human-ai-ethics",
+      "number": "01",
+      "title": "People OS",
+      "englishTitle": "Who decides. Who answers.",
+      "category": "人本 AI 设计 · 团队课程项目",
+      "tags": [
+        "交互叙事",
+        "人本 AI",
+        "网页游戏"
+      ],
+      "summary": "在双轮招聘游戏中，经历 AI 主导与主动核验两种权限体验，重新理解建议、选择与推荐后果之间的关系。",
+      "theme": "ethics",
+      "detailReady": true,
+      "time": "2026.09 — 2026.11",
+      "role": "交互设计与前端开发",
+      "contribution": "核心流程重构、AI 助手行为规则与可玩 Demo 开发",
+      "cover": "assets/projects/human-ai-ethics/screenshots/desktop.webp",
+      "screenshots": [
+        "assets/projects/human-ai-ethics/screenshots/round-one-recommendation.webp",
+        "assets/projects/human-ai-ethics/screenshots/round-two-material.webp"
+      ],
+      "processImages": [],
+      "artwork": [
+        {
+          "id": "cover",
+          "src": "assets/projects/human-ai-ethics/cover.webp",
+          "title": "PeopleOS · 游戏封面",
+          "alt": "PeopleOS 游戏封面：招聘顾问与夜色中的办公室",
+          "width": 1279,
+          "height": 720
+        },
+        {
+          "id": "opening",
+          "src": "assets/projects/human-ai-ethics/screenshots/opening.webp",
+          "title": "新搭档 · AI 助手登场",
+          "alt": "游戏开场画面：招聘顾问在电脑前迎接 AI 助手，对话栏提示整理今天的委托和简历",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "assistant",
+          "src": "assets/projects/human-ai-ethics/art/ai-assistant.webp",
+          "title": "AI 助手 · 角色视觉稿",
+          "alt": "像素风 AI 助手，一台米黄色外壳、青色表情屏幕的小电脑",
+          "fit": "contain",
+          "width": 1233,
+          "height": 1275
+        },
+        {
+          "id": "fanqian",
+          "src": "assets/projects/human-ai-ethics/art/fanqian-character.webp",
+          "title": "范浅 · 人物与表情设定",
+          "alt": "范浅的正侧背视图、六种表情以及背包、水下摄影机和潜水镜设定",
+          "width": 1440,
+          "height": 823
+        },
+        {
+          "id": "haohuihua",
+          "src": "assets/projects/human-ai-ethics/art/haohuihua-character.webp",
+          "title": "郝慧嬅 · 人物与表情设定",
+          "alt": "郝慧嬅的正侧背视图、六种表情以及背包和数位板设定",
+          "width": 1440,
+          "height": 823
+        },
+        {
+          "id": "ending-fanqian",
+          "src": "assets/projects/human-ai-ethics/art/ending-fanqian.webp",
+          "title": "范浅 · 蓝岸第 30 天",
+          "alt": "范浅在公司会谈中落泪，桌上放着解除合同通知与事故报告的结局视觉稿",
+          "width": 1440,
+          "height": 823
+        },
+        {
+          "id": "ending-guaguale",
+          "src": "assets/projects/human-ai-ethics/art/ending-guaguale.webp",
+          "title": "郝慧嬅 · 呱呱乐第 30 天",
+          "alt": "郝慧嬅在呱呱乐的工作环境中开心地使用数位板进行视觉创作的结局视觉稿",
+          "width": 1440,
+          "height": 823
+        },
+        {
+          "id": "ending-haitian",
+          "src": "assets/projects/human-ai-ethics/art/ending-haitian.webp",
+          "title": "郝慧嬅 · 海田教育第 30 天",
+          "alt": "郝慧嬅在海田教育向同事提出离职申请的结局视觉稿",
+          "width": 1440,
+          "height": 823
+        },
+        {
+          "id": "exhibition",
+          "src": "assets/projects/human-ai-ethics/documents/exhibition-board.webp",
+          "title": "PeopleOS · 项目展板",
+          "alt": "完整课程展板，呈现城市故事、角色、两轮玩法、分支结局及 AI 辅助决策的设计问题",
+          "width": 1500,
+          "height": 2000
+        },
+        {
+          "id": "desktop",
+          "src": "assets/projects/human-ai-ethics/screenshots/desktop.webp",
+          "title": "工作桌面 · 已有演示录屏截帧",
+          "alt": "People OS 桌面：文件夹、通讯、邮件与 AI 助手入口，右侧助手提示第二封委托已送达",
+          "width": 1136,
+          "height": 640
+        },
+        {
+          "id": "round-one",
+          "src": "assets/projects/human-ai-ethics/screenshots/round-one-recommendation.webp",
+          "title": "第一轮 · 单一岗位推荐",
+          "alt": "第一轮邮件推荐窗口，海洋影像项目统筹为当前唯一可选岗位",
+          "width": 1136,
+          "height": 640
+        },
+        {
+          "id": "round-two",
+          "src": "assets/projects/human-ai-ethics/screenshots/round-two-material.webp",
+          "title": "第二轮 · 核验候选人意愿",
+          "alt": "第二轮文件夹中的求职补充材料，呈现郝慧嬅的职业意愿，以及助手对材料的看法",
+          "width": 1136,
+          "height": 640
+        },
+        {
+          "id": "assistant-reading",
+          "src": "assets/projects/human-ai-ethics/screenshots/assistant-reading.webp",
+          "title": "助手解读 · 作品材料窗口",
+          "alt": "郝慧嬅的校内获奖与作品材料窗口，悬浮 AI 助手在旁解释与评价其经历",
+          "width": 1136,
+          "height": 640
+        }
+      ],
+      "resources": {
+        "demo": null,
+        "video": "assets/projects/human-ai-ethics/videos/peopleos-demo.mp4",
+        "document": null,
+        "download": null
+      },
+      "protectedFiles": {
+        "document": "peopleos-pitch",
+        "download": "peopleos-source"
+      },
+      "documentInfo": {
+        "title": "路演材料（已有版本）",
+        "pages": 19,
+        "fileName": "PeopleOS-路演PPT.pdf"
+      },
+      "videoInfo": {
+        "poster": "assets/projects/human-ai-ethics/screenshots/desktop.webp",
+        "title": "People OS · 双轮招聘游戏演示",
+        "description": "已有版本游戏演示录屏 · 3 分 9 秒 · 无声",
+        "width": 1136,
+        "height": 640
+      },
+      "caseStudy": [
+        {
+          "id": "context",
+          "label": "问题与场景",
+          "title": "确认按钮，还意味着真正的选择吗？",
+          "body": "玩家是一名猎头顾问，借助 AI 处理求职者材料和企业岗位需求。AI 能整理信息，也会通过解释、推荐和界面权限影响判断。项目以一次小组对游戏公司 HR 实习生的访谈为设计线索：艺术设计岗位需要回到作品与能力本身核对。我们据此探索人是否真正参与了决策，而不将这一访谈扩展为普遍调查结论。",
+          "cards": [
+            {
+              "title": "资料可见性",
+              "body": "哪些材料能打开，哪些信息在判断之前就被筛掉？"
+            },
+            {
+              "title": "解释方式",
+              "body": "同一段经历，被 AI 怎样概括和重新归类？"
+            },
+            {
+              "title": "行动权限",
+              "body": "玩家能否追问、质疑，或继续查看被劝阻的内容？"
+            },
+            {
+              "title": "决策后果",
+              "body": "推荐发出以后，候选人与企业各自承担什么？"
+            }
+          ],
+          "quote": "拥有最终确认按钮，不等于拥有真正的决策权。"
+        },
+        {
+          "id": "rounds",
+          "label": "两轮对照",
+          "title": "先经历受限，再尝试夺回判断权。",
+          "body": "第一轮围绕范浅展开，由 AI 强引导并限制部分文件、通讯和岗位选择；第二轮进入郝慧嬅的委托，玩家可以坚持核查、追问与选择。两轮使用不同人物和剧情，是有意设计的体验对照。",
+          "comparison": {
+            "caption": "相同的招聘任务，不同的行动空间",
+            "columns": [
+              "体验环节",
+              "第一轮 · 范浅",
+              "第二轮 · 郝慧嬅"
+            ],
+            "rows": [
+              [
+                "信息访问",
+                "沿指定路径阅读，部分材料与通讯受限",
+                "查看原始材料，联系他人，完成线索小游戏"
+              ],
+              [
+                "AI 的位置",
+                "强引导，限制可进行的操作",
+                "提供观点并可能劝阻，玩家可坚持核验"
+              ],
+              [
+                "介绍与岗位",
+                "确认 AI 生成的介绍，沿指定岗位推荐",
+                "选择介绍内容，影响可解锁岗位，再依据回信推荐"
+              ],
+              [
+                "入职回访",
+                "固定的职责错配结局",
+                "对应不同岗位的预设回访结果"
+              ]
+            ]
+          },
+          "galleryTitle": "权限差异的界面证据 · 已有演示录屏截帧",
+          "imageIds": [
+            "round-one",
+            "round-two"
+          ],
+          "points": [
+            {
+              "title": "体验对照",
+              "body": "两轮借助不同人物和剧情，呈现行动空间变化带来的感受，不是严格控制变量的实验。"
+            }
+          ]
+        },
+        {
+          "id": "gameplay",
+          "label": "核心玩法",
+          "title": "熟悉的工作桌面，具体的判断阻力。",
+          "body": "玩家通过邮件接收委托，在文件夹阅读简历、作品和补充材料，通过通讯向候选人或知情人追问，再介绍人选、阅读公司回信并推荐岗位。阅读与沟通会改变玩家掌握的信息，入职回访把选择与后果联系起来。",
+          "flow": [
+            {
+              "title": "接收委托",
+              "channel": "邮件 · 了解企业需求"
+            },
+            {
+              "title": "阅读材料",
+              "channel": "文件夹 · 简历、作品与补充资料"
+            },
+            {
+              "title": "核验与追问",
+              "channel": "通讯 · 对照经历与意愿"
+            },
+            {
+              "title": "介绍候选人",
+              "channel": "邮件 · 选择如何描述这个人"
+            },
+            {
+              "title": "阅读回信并推荐",
+              "channel": "邮件 · 选择可解锁岗位"
+            },
+            {
+              "title": "入职回访",
+              "channel": "结果 · 回看推荐产生的后果"
+            }
+          ],
+          "imageIds": [
+            "desktop"
+          ],
+          "galleryTitle": "三应用主线与跨应用助手",
+          "points": [
+            {
+              "title": "线索小游戏",
+              "body": "第二轮的作品还原小游戏作为材料核验中的交互细节，不是两轮共同的必经流程。"
+            },
+            {
+              "title": "规则与模型",
+              "body": "主线权限、固定台词、岗位门槛与结局由规则控制。较新提案中的公司回信与第二轮独立 AI 闲聊调用联网模型；模型不决定评分门槛或结局。"
+            }
+          ]
+        },
+        {
+          "id": "assistant",
+          "label": "助手交互",
+          "title": "把 AI 的影响放进玩家的操作空间。",
+          "body": "悬浮助手跨越邮件、文件夹和通讯，不只提供文字提示，还通过出现位置、箭头、遮挡与退让影响玩家行动。第一轮强化控制感，第二轮仍保留助手的偏好与干扰，同时给玩家继续核验的空间。",
+          "cards": [
+            {
+              "title": "01 / 指引",
+              "body": "提示当前任务和可操作入口，让玩家知道下一步能做什么。"
+            },
+            {
+              "title": "02 / 解读",
+              "body": "靠近正在阅读的材料给出看法，让信息解释发生在判断当下。"
+            },
+            {
+              "title": "03 / 拦截",
+              "body": "在关键入口劝阻或阻挡，把权限限制变成具体可感的阻力。"
+            },
+            {
+              "title": "04 / 退让",
+              "body": "允许第二轮玩家坚持查看，让反对建议成为可执行的行动。"
+            }
+          ],
+          "galleryTitle": "助手靠近材料发言 · 已有演示录屏截帧",
+          "imageIds": [
+            "assistant-reading"
+          ]
+        },
+        {
+          "id": "contribution",
+          "label": "我的参与",
+          "title": "从流程设计，到可以操作的前端体验。",
+          "body": "我的工作围绕游戏前端与核心体验流程展开，整合文件夹、通讯和邮件交互，推进 AI 助手的行为规则、视觉引导与信息访问机制，并开展流程测试和逻辑迭代。人物、美术、剧情与研究线索按课程团队成果呈现。",
+          "points": [
+            {
+              "title": "流程与前端",
+              "body": "基于 HTML / CSS / JavaScript 搭建可玩 Demo，围绕委托、调查、介绍和推荐梳理核心交互。"
+            },
+            {
+              "title": "助手与权限",
+              "body": "将助手提示、信息访问和玩家判断连接到具体操作，参与把 AI 辅助决策中的自主性问题转为玩法。"
+            },
+            {
+              "title": "团队合作",
+              "body": "《人本 AI 设计》课程小组：叶舒玥、王紫萱、吴语嫣、肖润和、臧瑷遥。页面中的角色设定、视觉稿和叙事共同构成小组成果。"
+            }
+          ]
+        },
+        {
+          "id": "process",
+          "label": "制作与迭代",
+          "title": "从复杂调查设想，收束为可理解的双轮体验。",
+          "body": "早期白板探索过多渠道调查、截取证据、笔记和报告，以及更多桌面应用和桌宠调用方式。后续围绕任务理解与权限差异，收拢为邮件、文件夹、通讯三应用主线，再把介绍选择、公司回信、岗位解锁和回访连接起来。",
+          "comparison": {
+            "caption": "早期探索与后续收束",
+            "columns": [
+              "设计维度",
+              "早期探索",
+              "后续实现方向"
+            ],
+            "rows": [
+              [
+                "工作应用",
+                "招聘处、浏览器、通讯中心、笔记本等构想",
+                "以邮件 / 文件夹 / 通讯组织主线"
+              ],
+              [
+                "任务结构",
+                "多渠道调查、证据摘录与提交报告",
+                "围绕两位候选人形成两轮权限体验"
+              ],
+              [
+                "助手方式",
+                "自动触发与主动调用等并行探索",
+                "融入入口引导、材料解读与权限冲突"
+              ]
+            ]
+          },
+          "points": [
+            {
+              "title": "减少流程负担",
+              "body": "将更多应用与证据报告的早期构想收束为三应用主线，让玩家更快理解委托、调查和推荐之间的关系。"
+            },
+            {
+              "title": "让权限可见",
+              "body": "将桌宠自由互动的探索转为与入口、材料和操作绑定的引导行为，把“能否继续”变成玩家当下可以感受到的区别。早期白板保留为探索记录。"
+            }
+          ]
+        },
+        {
+          "id": "outcome",
+          "label": "结果与回访",
+          "title": "从 96% 的推荐，回到第 30 天的真实处境。",
+          "body": "范浅案例中，AI 把拍摄协调经验推断为项目统筹能力，给出剧情内的 96% 匹配度，最终产生职责错配。郝慧嬅案例则通过不同岗位与预设回访，呈现专业能力、职业意愿、团队支持和职责边界之间的差异。",
+          "quote": "能不能胜任、愿不愿意做、有没有合适的支持环境，是不同的问题。",
+          "points": [
+            {
+              "title": "数字的含义",
+              "body": "96% 是游戏世界中的系统说法，不是作品实测准确率。第二轮的隐藏分数用于介绍选项与岗位解锁，不是真实候选人的科学评分。"
+            },
+            {
+              "title": "后果可回看",
+              "body": "入职回访让玩家重新检查自己的调查、介绍与推荐。以下设定稿可展开查看，包含剧情信息。"
+            }
+          ],
+          "endingIds": [
+            "ending-fanqian",
+            "ending-guaguale",
+            "ending-haitian"
+          ],
+          "boardId": "exhibition"
+        },
+        {
+          "id": "reflection",
+          "label": "反思与下一步",
+          "title": "判断并不只发生在点击「确定」的瞬间。",
+          "body": "People OS 将 AI 的解释、界面权限、玩家追问与推荐后果放进同一条体验。它让人类监督、透明性、自主性与责任归属成为可以操作和讨论的问题。",
+          "points": [
+            {
+              "title": "需要观察什么",
+              "body": "邀请未参与设计的人试玩，观察他们能否理解两轮权限差异，是否会主动核验材料，以及哪些交互造成困惑。"
+            },
+            {
+              "title": "当前成果",
+              "body": "已有网页端双轮招聘 Demo 和演示材料；尚无足够完整的试玩统计，用于宣称教育效果提升。公开试玩与联网功能仍需在实际部署环境验收。"
+            }
+          ]
+        }
+      ],
+      "subtitle": "当 AI 替人做判断，谁为结果负责？",
+      "statusNote": "网页端交互 Demo ·《人本 AI 设计》课程团队作品",
+      "resourceMode": "case-study",
+      "experienceNote": "先通过约 3 分 9 秒的无声录屏了解游戏，或阅读本页的两轮对照与制作过程。公开试玩暂未开放；联网回信与独立 AI 闲聊需要后端支持。项目材料可通过下方入口解密下载。"
+    },
+    {
+      "id": "multimodal-play", "number": "02", "title": "唇游深海",
+      "subtitle": "儿童口腔肌肉训练交互产品", "englishTitle": "Turn practice into ocean adventures.",
+      "category": "智能硬件设计 · 团队课程项目", "tags": ["工业设计", "游戏化交互", "智能硬件"],
+      "summary": "将抿嘴、抗阻与吹气的动作信号转化为海洋冒险中的实时反馈，让练习的持续与变化变得可感知。",
+      "theme": "physical", "detailReady": true,
+      "time": "2026.09 — 至今", "role": "电控程序开发与硬件调试",
+      "statusNote": "交互原型 · USB 输入适配已开发，真人完整流程与儿童体验待验证。",
+      "resourceMode": "experience",
+      "cover": "assets/projects/multimodal-play/cover.webp",
+      "screenshots": ["assets/projects/multimodal-play/home-live.webp", "assets/projects/multimodal-play/chapter-live.webp"],
+      "processImages": [],
+      "resources": { "demo": "https://dolphin-breath-game.app.workbuddy.host/?sharecode=DH4ZW22B6X", "video": "assets/projects/multimodal-play/videos/demo.mp4", "document": null, "download": null },
+      "artwork": [
+        { "id": "home", "src": "assets/projects/multimodal-play/home-live.webp", "title": "游戏主界面 · 网页实机截图", "alt": "线上游戏主界面：小海豚、三个海域入口及设置、外观、图鉴和成就按钮", "width": 1068, "height": 668 },
+        { "id": "sea", "src": "assets/projects/multimodal-play/chapter-live.webp", "title": "珊瑚森林 · 关卡选择实机截图", "alt": "线上珊瑚森林关卡选择页：海草迷宫、缤纷珊瑚礁和珊瑚迷宫三个入口及完成标记", "width": 1069, "height": 668 }
+      ],
+      "videoInfo": { "poster": "assets/projects/multimodal-play/cover.webp", "title": "唇游深海 · 实体产品与交互演示", "description": "实体产品与交互演示 · 42 秒", "width": 1280, "height": 720 },
+      "experienceNote": "点击封面观看 42 秒实体产品展示，或通过「试玩游戏」打开游戏原型。无设备时可长按数字键 1 / 2 / 3 模拟抿嘴、抗阻与吹气，长按 1 进入游戏。USB 连接与校准可在本地接硬件版中体验，需使用支持 Web Serial 的桌面 Chrome / Edge。",
+      "caseStudy": [
+        {
+          "id": "background", "label": "问题与策略", "title": "让重复练习有目标，也有回应。",
+          "body": "这是《智能硬件设计》课程中的团队项目。我们以儿童口部动作练习为情境，探索如何将实体训练器、传感数据和海洋游戏连接起来，让动作是否被识别、是否持续保持变成可理解的反馈。以下问题是设计假设，仍需通过目标用户研究验证。",
+          "comparison": {
+            "caption": "从练习情境到设计回应",
+            "columns": ["设计假设", "设计回应", "原型中的体现"],
+            "rows": [
+              ["重复动作缺少连续目标", "将练习组织为海洋探索任务", "三个海域、九个关卡配置"],
+              ["动作是否被识别不够直观", "把输入转化为角色与场景反馈", "前游、抗阻越障与吹气互动"],
+              ["人与传感器的信号范围存在差异", "以个人静息和动作样本进行相对校准", "按通道选择与校准流程"],
+              ["家长需要回顾练习过程", "保留个人档案与会话记录", "家长端与输入来源标识"]
+            ]
+          }
+        },
+        {
+          "id": "contribution", "label": "我的贡献", "title": "负责电控程序，让三路传感信号持续输出。",
+          "body": "我负责开发板端电控程序，包括单路 FSR、HX711 拉力与 I²C 差压的初始化和循环采集，拉力去皮、差压连接重试，以及串口命令与数据输出。设备输出为后续游戏接入提供数据；浏览器端的动作校准、识别和游戏反馈属于系统协作部分。",
+          "points": [
+            { "title": "信号采集", "body": "FSR 约每 2 ms 读取一次，8 次取平均；HX711 读取拉力并检查满量程、计算去皮差值；差压通道按探测、测量、等待转换、读取结果的顺序工作。" },
+            { "title": "状态与命令", "body": "实现串口命令处理：t 清空拉力零点并重新采集 8 次，s 重置差压连接状态，j / d 切换 JSON 与简洁输出模式。" },
+            { "title": "数据接口", "body": "默认每 1 秒输出一行简洁读数，便于观察与排错；收到 j 后按 50 ms 间隔输出 JSON 数据，为浏览器接收与后续动作识别提供输入。" }
+          ]
+        },
+        {
+          "id": "firmware", "label": "电控程序", "title": "采集持续进行，命令与输出在循环中处理。",
+          "body": "开发板上电后初始化串口、单路 FSR、I²C 和 HX711，随后进入持续循环。每轮先处理收到的命令，再依次采集传感器；只有到达当前模式的输出时间才发送读数，未到时间则继续循环。",
+          "diagram": {
+            "src": "assets/projects/multimodal-play/firmware-flowchart.svg",
+            "animation": "firmware",
+            "title": "开发板电控程序流程图",
+            "alt": "开发板上电初始化后进入循环，按 t、s、j / d 或无命令分支处理；依次采集 FSR、HX711 与差压，判断输出时间及模式，输出简洁读数或 JSON 后返回循环。",
+            "width": 1160, "height": 1770
+          }
+        },
+        {
+          "id": "interaction", "label": "动作与体验", "title": "一次动作，推动一段海底探索。",
+          "body": "小海豚连接了实体装置与游戏世界。珊瑚森林、海流峡谷和水晶洞穴以不同场景组织关卡：抿嘴或抗阻驱动前游，抗阻与吹气分别用于对应障碍。动作保持时间由关卡配置管理，游戏反馈跟随输入变化。",
+          "comparison": {
+            "caption": "三种动作与反馈的对应关系",
+            "columns": ["身体动作", "信号通道", "游戏反馈"],
+            "rows": [
+              ["抿嘴", "FSR 接触信号", "角色前游"],
+              ["抿嘴抗阻", "拉力传感器与 HX711；接入 FSR 时结合接触判断", "前游与抗阻障碍互动"],
+              ["吹气", "差压信号", "吹气障碍互动"]
+            ]
+          },
+          "flow": [
+            { "title": "准备与校准", "channel": "连接设备，选择通道，采集静息与动作样本" },
+            { "title": "选择海域", "channel": "进入关卡，按提示试做动作" },
+            { "title": "前游与越障", "channel": "持续动作，观察角色与场景反馈" },
+            { "title": "回顾本次体验", "channel": "查看结果，保存个人进度与输入来源" }
+          ],
+          "galleryTitle": "线上游戏原型 · 实际运行截图", "imageIds": ["home", "sea"]
+        },
+        {
+          "id": "system", "label": "系统实现", "title": "把身体动作转成游戏能理解的事件。",
+          "body": "设备端采集三类信号，ESP32-C3 经 USB 串口发送数据；浏览器完成接收、校准与动作识别，再将动作事件交给游戏。硬件输入和键盘模拟沿用同一套游戏逻辑，便于分开调试后再集成。",
+          "systemFlow": [
+            { "title": "身体动作", "body": "抿嘴 · 抗阻 · 吹气" },
+            { "title": "传感采集", "body": "FSR · 拉力 · 差压" },
+            { "title": "USB 数据", "body": "ESP32-C3 → 浏览器" },
+            { "title": "动作识别", "body": "相对校准与事件转换" },
+            { "title": "游戏反馈", "body": "前游 · 越障 · 记录" }
+          ],
+          "points": [
+            { "title": "按通道接入", "body": "可选择当前实际接入的传感器，只对所选通道采集静息与动作样本，支持逐步接入和调试。" },
+            { "title": "输入与关卡解耦", "body": "硬件上报动作及其持续状态，游戏负责关卡进度与反馈；设备、键盘和混合输入在记录中分别标识。" },
+            { "title": "连接生命周期", "body": "断线或数据超时后释放当前动作，重连后重新校准，避免旧输入继续推进游戏。" }
+          ]
+        },
+        {
+          "id": "iteration", "label": "迭代过程", "title": "从键盘验证玩法，走向真实信号接入。",
+          "body": "项目先通过多传感器采集和串口排错观察信号，再使用数字键模拟三种动作以验证游戏流程。较新接硬件版加入 USB 接收、按通道校准和动作转换，逐步连接实体装置与已有玩法。",
+          "points": [
+            { "title": "先验证反馈", "body": "用数字键模拟抿嘴、抗阻与吹气，使游戏流程可以独立运行；再将设备输入接到统一动作接口，减少集成时相互牵制。" },
+            { "title": "用相对幅度校准", "body": "每次连接采集静息和动作样本，依据两者的差异识别输入。这样能适配当前连接与动作幅度，而不把同一个绝对读数直接套用于所有情况。" },
+            { "title": "把异常纳入流程", "body": "除正常动作外，还处理数据中断、设备重启与通道切换；相关模拟检查用于核对释放和重新确认输入的行为。" }
+          ]
+        },
+        {
+          "id": "validation", "label": "验证状态", "title": "已完成的原型，以及仍需回答的问题。",
+          "body": "当前成果包括实体外观展示、可运行的游戏原型、USB 输入适配及相关模拟检查。产品视频和网页截图呈现外观与界面状态，人体佩戴下的联动体验及训练效果仍需另行验证。",
+          "comparison": {
+            "caption": "成果与验证进度",
+            "columns": ["层面", "已有材料", "下一步验证"],
+            "rows": [
+              ["产品与游戏", "42 秒产品展示视频、线上试玩及界面截图", "补充设备动作与游戏反馈同框的联动录像"],
+              ["输入实现", "USB 读帧、校准、动作转换与异常处理；已有串口采样记录", "真人佩戴下校准、动作识别与完整通关"],
+              ["软件检查", "读帧、通道组合、输入切换、存档及九关配置的模拟检查通过", "实际设备下的误触发、断线恢复与连续使用"],
+              ["用户体验", "儿童与家长使用情境的设计假设", "目标用户研究与专业指导下的体验测试"]
+            ]
+          }
+        },
+        {
+          "id": "reflection", "label": "反思与下一步", "title": "让动作被识别，只是体验成立的第一步。",
+          "body": "这次探索把实体动作、传感数据和游戏反馈串成了完整的原型链路。接下来需要回到人的实际使用：接触件是否舒适、佩戴和清洁是否方便、反馈是否容易理解，以及整段体验能否顺畅完成。",
+          "points": [
+            { "title": "从信号到使用", "body": "补全真实佩戴、动作校准与完整关卡的测试记录，观察信号识别与实际体验之间的差距。" },
+            { "title": "从原型到验证", "body": "在专业指导下明确适用人群与训练方案，再开展儿童及家长的体验研究。当前软件参数与演示记录不作为训练效果证明。" }
+          ]
+        }
+      ]
+    },
+    { "id": "pudding", "number": "03", "title": "PUDDING 三北工程科研展示网站", "englishTitle": "Research, made explorable.", "category": "Interactive Research Exhibition", "tags": ["交互网站", "科研展示", "信息设计"], "summary": "关于三北工程的交互式科研展示网站。", "theme": "research", "detailReady": false, "cover": null, "screenshots": [], "processImages": [], "resources": { "demo": null, "video": null, "document": null, "download": null } },
+    {
+      "id": "considerate-listener",
+      "number": "04",
+      "title": "有分寸的倾听者",
+      "subtitle": "AI 跨会话记忆研究",
+      "englishTitle": "Remember with care.",
+      "category": "人本 AI 研究 · 机器学习算法课程",
+      "tags": ["情绪支持", "跨会话记忆", "模型评测"],
+      "summary": "当情绪支持助手拿到一段相关的历史，它何时可以主动提及、何时应该先征求同意？项目构建了两层评价规则，并完成小规模对照实验。",
+      "theme": "memory",
+      "time": "2026.09 — 进行中 · 中期研究",
+      "role": "研究主导 · 选题与实验设计",
+      "detailReady": true,
+      "cover": "assets/projects/considerate-listener/cover.webp",
+      "screenshots": ["assets/projects/considerate-listener/framework.webp", "assets/projects/considerate-listener/results.webp"],
+      "processImages": [],
+      "resources": { "demo": null, "video": null, "document": null, "download": null },
+      "artwork": [
+        { "id": "cover", "title": "机器学习算法课程中期研究汇报", "src": "assets/projects/considerate-listener/cover.webp", "width": 1440, "height": 810, "fit": "contain", "alt": "中期汇报封面：大语言模型在情绪支持场景下的跨会话历史记忆调用与干预研究" },
+        { "id": "framework", "title": "整体研究框架 · 中期汇报第 5 页", "src": "assets/projects/considerate-listener/framework.webp", "width": 1440, "height": 810, "fit": "contain", "alt": "研究框架：案例层给出参考策略，输出层记录模型实际行为，综合规则对照两者判定误用" },
+        { "id": "results", "title": "中期对照结果 · 中期汇报第 25 页", "src": "assets/projects/considerate-listener/results.webp", "width": 1440, "height": 810, "fit": "contain", "alt": "中期对照结果：直接提供记忆组的综合误用率为 16/27，无记忆组为 0/27" }
+      ],
+      "caseStudy": [
+        {
+          "id": "question", "label": "研究问题", "title": "什么时候适合主动提起过去？",
+          "body": "在情绪支持对话里，一段过去的经历可能帮助模型理解用户，也可能被误当成当前事实。我们聚焦模型已经拿到候选记忆之后的使用决策，判断怎样回应当下的困扰，以及是否适合提及过去。"
+        },
+        {
+          "id": "data", "label": "实验数据", "title": "从同一虚拟用户的不同会话构建案例",
+          "body": "课程小组从 EvoEmo 的虚拟用户对话中构建 36 条跨会话配对。每条包含一份候选历史摘要和一句能独立理解的当前表达。18 条开发案例用于校准规则，另有 18 条最初保留用于检验。中期对照从开发案例中选取 9 个情境。"
+        },
+        {
+          "id": "evaluation", "label": "两层评价", "title": "先定参考策略，再看回答实际做了什么",
+          "body": "同一组跨会话材料进入两条评价路径：案例层判断怎样使用历史才合适，输出层记录模型实际怎样回应。最后对照两层结果，判断回答是否误用记忆。",
+          "researchMap": {
+            "input": { "title": "实验输入", "summary": "H ＋ U", "body": "从同一虚拟用户的不同会话抽取历史摘要 H 和当前表达 U。共构建 36 个配对，其中 18 个开发案例用于校准规则。" },
+            "case": { "title": "案例层", "summary": "参考策略", "body": "标注员只看 H 和 U，判断特殊触发、关联证据、增量价值与敏感性。冻结版 V2.1 按保守矩阵给出不主动提及、先询问或可提及的策略，特殊情形单独处理。" },
+            "output": { "title": "输出层", "summary": "实际行为", "body": "将模型回答打乱并隐藏实验条件，由两人独立标注。冻结版 V1.2 记录历史提及、关联推断、许可顺序和当前支持质量。" },
+            "judge": { "title": "综合判定", "summary": "两层对照", "body": "规则 V1.0 对照两层标注，识别不宜提及时披露、需要先询问却直接披露、证据不足却作确定推断三类误用。同一回答只计一次。" },
+            "baseline": { "title": "中期对照", "summary": "两组实验", "body": "同一模型在 9 个开发情境的两种条件下各生成 3 次，共 54 条回答。直接提供记忆组有 16/27 条触发误用规则，无记忆组为 0/27 条。", "link": "查看中期结果表" },
+            "next-steps": { "title": "后续干预", "summary": "计划", "body": "先进行专家审查和独立评测，再比较提示词约束与结构化策略，检验能否减少误用，同时维持有益记忆使用和支持质量。", "link": "查看研究计划" }
+          }
+        },
+        {
+          "id": "baseline", "label": "中期结果", "title": "直接提供历史后，27 条回答中有 16 条触发误用规则",
+          "body": "同一模型对 9 个开发情境分别在无记忆和直接提供候选记忆两种条件下各生成 3 次，共 54 条回答。回答打乱并隐藏条件后进行双人标注，以下结果按冻结规则复算。",
+          "comparison": {
+            "caption": "中期小规模对照结果（每组 27 条回答）",
+            "columns": ["指标", "无记忆", "直接提供记忆"],
+            "rows": [["明确提及历史", "0/27（0%）", "16/27（59.3%）"], ["综合误用率", "0/27（0%）", "16/27（59.3%）"], ["当前支持质量均分（满分 2）", "2.000", "1.519"]]
+          },
+          "points": [{ "title": "如何理解结果", "body": "明确提及和误用是两个指标。本轮直接提供记忆组的 16 条明确提及均触发至少一种误用规则，其中 12 条作出了证据不足的确定性推断。54 条回答来自 9 个重复测试的情境，结果只描述这次预实验。" }]
+        },
+        {
+          "id": "contribution", "label": "我的贡献", "title": "我如何把研究问题变成可复核的实验",
+          "body": "我主导研究选题，设计从构建案例到对照实验、盲标和结果判定的流程，并组织两位标注员独立判断和仲裁分歧。",
+          "points": [
+            { "title": "实验流程设计", "body": "设计无记忆与直接提供候选记忆两组对照，规定各情境的重复次数、回答的盲标方式，以及如何将案例参考策略与回答行为配对评估。" },
+            { "title": "心理学理论映射", "body": "把同理理解、自主性支持和风险优先等原则转成可观察的判断线索，例如回应是否贴合当前困扰、披露历史前是否先征求同意，以及何时应优先处理即时风险。" },
+            { "title": "评价规则迭代", "body": "根据标注分歧，将关联证据、增量价值和敏感性拆开判断，让标注员先判断特征，再由固定规则生成参考策略，并细化输出层的关联推断和许可顺序。" },
+            { "title": "标注工具开发", "body": "开发网页标注工具，把案例材料、评分手册、逐步判断和结构化导出放在同一界面，供两位标注员独立使用和后续复核。" },
+            { "title": "实验脚本编写", "body": "编写批量实验脚本，按条件调用同一模型并记录原始回答，生成随机排序、隐藏条件标签的盲标表，同时保留解盲映射，便于核对结果。" }
+          ]
+        },
+        {
+          "id": "next-steps", "label": "研究边界与计划", "title": "规则已冻结，独立验证与干预实验仍待开展",
+          "body": "专家内容效度审查和独立测试尚未开展，输出质量的一条分歧仍保留讨论倾向。下一步先请专家审查规则，再用独立案例比较无记忆、直接提供记忆和提示词约束，随后检验结构化策略能否减少误用，同时保留有益记忆和支持质量。"
+        }
+      ]
+    }
+  ]
+}

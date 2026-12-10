@@ -1,0 +1,23 @@
+{
+  "name": "spatial-design-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "node scripts/check-content.mjs",
+    "check:build": "node scripts/check-build.mjs",
+    "downloads:encrypt": "node scripts/encrypt-downloads.mjs",
+    "test:downloads": "node --test tests/downloads.test.mjs",
+    "test:model": "node --test tests/lid-motion.test.mjs",
+    "test:flowchart": "node --test tests/firmware-flowchart.test.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@google/model-viewer": "^4.4.0"
+  }
+}
